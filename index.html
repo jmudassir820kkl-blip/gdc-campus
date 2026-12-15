@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Government Degree College · Smart Campus</title>
+<meta name="claude:search" content="SMART CAMPUS is a college academic and student management app with faculty and student dashboards for courses, branches, subjects, attendance, mid exam marks, assignments and reports, in an American-style navy and red design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d3b4a;--navy2:#17647a;--red:#e07a1f;--gold:#f2c14e;--paper:#f5f7f8;--ink:#1c2a30;--mut:#64747c;--line:#dfe6ea;--ok:#2e8b57;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.6px;margin:0}
+h3{font-size:18px;margin-bottom:12px;color:var(--navy)}
+small,.mut{color:var(--mut);font-size:13px}
+.stripes{height:8px;background:linear-gradient(90deg,var(--navy),var(--navy2) 60%,var(--gold));border-radius:4px;margin-bottom:14px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 20%,#17647a 0,transparent 40%),radial-gradient(circle at 80% 85%,#e07a1f 0,transparent 30%),var(--navy)}
+.lg{width:380px;max-width:100%;background:#fff;border-radius:16px;padding:28px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.lg h1{text-align:center;color:var(--navy);font-size:30px}
+.seal{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:28px}
+.sub{text-align:center;color:var(--mut);margin:4px 0 18px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--navy)}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:14px Inter;background:#fff;color:var(--ink)}
+.bar input,.bar select{width:auto}
+.btn{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:600 14px Inter;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.full{width:100%;margin-top:16px}
+.link{background:none;border:0;color:var(--red);font:600 13px Inter;cursor:pointer;padding:0}
+.out{margin-top:auto;background:rgba(255,255,255,.08);color:#fff;border:0;padding:10px;border-radius:8px;cursor:pointer;font:600 13px Inter}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:8px 0 0}
+.demo{font-size:12px;color:var(--mut);background:var(--paper);padding:10px;border-radius:8px;margin-top:14px;line-height:1.7}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-size:22px;padding:0 10px 18px;line-height:1.1;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+.brand span{color:var(--gold)}
+aside nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#c9d4ee;padding:10px 12px;border-radius:8px;font:500 14px Inter;cursor:pointer;margin-bottom:4px}
+aside nav button.on,aside nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+main{padding:18px 14px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.top small{text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.top h2{font-size:28px;color:var(--navy)}
+.pill{background:var(--navy);color:var(--gold);padding:6px 14px;border-radius:99px;font:600 13px Inter}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:22px 24px 26px}
+.hero .stripes{opacity:.9}
+.hero h3{color:#fff;font-size:24px}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.two{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.two{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{position:static;height:auto}.stats{grid-template-columns:1fr 1fr}.top h2{font-size:22px}}
+.stat{background:#fff;border-radius:12px;padding:16px;border-top:4px solid var(--red);box-shadow:0 2px 10px rgba(10,31,68,.07)}
+.stat small{text-transform:uppercase;font-weight:600;letter-spacing:.5px}
+.stat b{display:block;font:700 30px Oswald;color:var(--navy);margin-top:4px}
+.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(10,31,68,.07);margin-top:16px;overflow-x:auto}
+.two .panel{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;color:var(--mut);letter-spacing:.6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.row{display:grid;grid-template-columns:200px 1fr 50px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.track{background:var(--line);border-radius:99px;height:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--red))}
+.badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;display:inline-block}
+.ok{background:#e3f6ec;color:var(--ok)}
+.bad{background:#fdeaea;color:var(--bad)}
+.msg{background:#fff7d6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-weight:600;margin:16px 0 0}
+.chips span{display:inline-block;background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:99px;font-size:12px;margin:3px}
+.form{display:grid;gap:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let COURSES=[{id:'bsc',name:'B.Sc Computer Science',branches:['General','Data Science']},{id:'bcom',name:'B.Com',branches:['Accounting','Finance']},{id:'ba',name:'B.A.',branches:['English','Economics']},{id:'bscm',name:'B.Sc Honours Mathematics',branches:['General']}];
+let SUBJECTS=[{id:'s1',name:'Programming in C',course:'bsc',branch:'General',sem:1},{id:'s2',name:'Mathematics I',course:'bsc',branch:'General',sem:1},{id:'s3',name:'Digital Logic',course:'bsc',branch:'General',sem:1},{id:'s4',name:'Financial Accounting',course:'bcom',branch:'Accounting',sem:1},{id:'s5',name:'Business Law',course:'bcom',branch:'Accounting',sem:1}];
+let STUDENTS=[{id:'st1',name:'Aarav Mehta',adm:'ADM26001',sid:'SC-2026-01',course:'bsc',branch:'General',year:'2026-27',sem:1,pw:'student123'},{id:'st2',name:'Emma Johnson',adm:'ADM26002',sid:'SC-2026-02',course:'bsc',branch:'General',year:'2026-27',sem:1,pw:'student123'},{id:'st3',name:'Liam Carter',adm:'ADM26003',sid:'CM-2026-01',course:'bcom',branch:'Accounting',year:'2026-27',sem:1,pw:'student123'},
+{id:'p241301',name:'BUDDI MOUNIKA',adm:'241301',sid:'202400036884',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241302',name:'BANJAVVAGARI PRADEEP',adm:'241302',sid:'202400094189',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241303',name:'BOYA YERRAPPA',adm:'241303',sid:'202400120609',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241304',name:'BAVIGADDA SRILATHA',adm:'241304',sid:'202400153962',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241305',name:'BELDAR ASMA BANU',adm:'241305',sid:'202400022576',course:'bscm',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241306',name:'CHEJALA RAMYA',adm:'241306',sid:'202400069722',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241307',name:'CHAKALI SHANTHI',adm:'241307',sid:'202400147009',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241308',name:'CHANDRAKKAGARI HARI KRISHNA',adm:'241308',sid:'202400170158',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241309',name:'DEVI BHAVYA',adm:'241309',sid:'202400058380',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241310',name:'DEVARINTI NARENDRA',adm:'241310',sid:'202400164335',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241311',name:'ENUGONDA BHAVANA',adm:'241311',sid:'202400025848',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241312',name:'GAJJI WILSON',adm:'241312',sid:'202400011016',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241313',name:'JATTI MAHAMMAD MUDASSIR',adm:'241313',sid:'202400154943',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241314',name:'KARUR MARREPPA GARI VANNURUSWAMY',adm:'241314',sid:'202400087437',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241315',name:'KUNDA SHASHIKALA',adm:'241315',sid:'202400002208',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241316',name:'KURUBA THEJA KUMAR',adm:'241316',sid:'202400028132',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241317',name:'KALLI VARUN KUMAR',adm:'241317',sid:'202400130143',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241318',name:'KAVALI SRUTHI',adm:'241318',sid:'202400174433',course:'bscm',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241319',name:'KOTTHA KURUBA SURENDRA',adm:'241319',sid:'202400184394',course:'bscm',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241320',name:'LACHAPPA GARI SREERAM',adm:'241320',sid:'202400037267',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241321',name:'MARA CHANDANA',adm:'241321',sid:'202400038541',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241322',name:'MANEGAR SHAMI',adm:'241322',sid:'202400105409',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241323',name:'PULLA SANDHYARANI',adm:'241323',sid:'202400054618',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241324',name:'PULICHARLA CHIRANJEEVI',adm:'241324',sid:'202400016110',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241325',name:'SHEK NOOR MAHAMMAD',adm:'241325',sid:'202400086936',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241326',name:'SHAIK FAMIDA',adm:'241326',sid:'202400164347',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241327',name:'SHAIK JUBEDA',adm:'241327',sid:'202400064558',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241328',name:'TALARI BHARATH',adm:'241328',sid:'202400175654',course:'bscm',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241329',name:'THATHAPPAGARI MAHESWARI',adm:'241329',sid:'202400009831',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241330',name:'UTTI ANUSHKA',adm:'241330',sid:'202400069500',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241331',name:'VAMSARAJULA SWETHA',adm:'241331',sid:'202400070505',course:'bscm',branch:'General',year:'2024-25',sem:1,pw:'student123'},
+{id:'p241332',name:'YARRADINNA JASWANTH GOWD',adm:'241332',sid:'202400089579',course:'bsc',branch:'General',year:'2024-25',sem:1,pw:'student123'}];
+let ATT=[],MARKS=[{sid:'st1',sub:'s1',m1:24,m2:27,int:17},{sid:'st2',sub:'s1',m1:20,m2:22,int:14},{sid:'st3',sub:'s4',m1:26,m2:23,int:18}];
+let ASG=[{id:'a1',sub:'s1',title:'C Pointers Lab Record',due:'2026-12-20'},{id:'a2',sub:'s4',title:'Ledger Practice Set',due:'2026-12-18'}];
+(function seed(){['2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-07','2026-12-08','2026-12-09','2026-12-10'].forEach((d,i)=>{STUDENTS.forEach((s,j)=>SUBJECTS.filter(x=>x.course===s.course&&x.branch===s.branch&&x.sem===s.sem).forEach(x=>ATT.push({sid:s.id,sub:x.id,d,p:(i+j)%5!==0})))})})();
+const FAC={user:'faculty',pw:'faculty123',name:'Dr. Priya Sharma'};
+let S={user:null,page:'home',f:{course:'bsc',branch:'General',sem:1,sub:'',date:'2026-12-14',rt:'sem',stu:''},msg:''};
+
+const cname=id=>COURSES.find(c=>c.id===id)?.name||id;
+const cur=()=>COURSES.find(c=>c.id===S.f.course);
+const me=()=>STUDENTS.find(s=>s.id===S.user.id);
+const coh=()=>STUDENTS.filter(s=>s.course===S.f.course&&s.branch===S.f.branch&&s.sem==S.f.sem);
+const subsFor=s=>SUBJECTS.filter(x=>x.course===s.course&&x.branch===s.branch&&x.sem==s.sem);
+const subsOf=()=>subsFor(S.f);
+const attPct=(sid,sub)=>{const r=ATT.filter(a=>a.sid===sid&&(!sub||a.sub===sub));return r.length?Math.round(r.filter(a=>a.p).length/r.length*100):null};
+const fmtP=v=>v===null?'—':`<span class="badge ${v<75?'bad':'ok'}">${v}%</span>`;
+const mk=(sid,sub)=>MARKS.find(m=>m.sid===sid&&m.sub===sub)||{};
+const stat=(l,v)=>`<div class="stat"><small>${l}</small><b>${v}</b></div>`;
+const fld=(id,l,t='text')=>`<label>${l}</label><input id="${id}" type="${t}">`;
+const pctAll=list=>{const a=list.map(s=>attPct(s.id)).filter(x=>x!==null);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0};
+const bars=rows=>rows.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><b>${v}%</b></div>`).join('')||'<p class="mut">No data yet</p>';
+
+function login(){$('root').innerHTML=`<div class="login"><div class="lg"><div class="seal">GDC</div><h1>Government Degree College</h1><p class="sub">Smart Campus · Academic &amp; Student Management</p>
+${fld('u','Username / Admission No.')}${fld('p','Password','password')}
+<button class="btn full" onclick="doLogin()">Sign In</button><p id="err" class="err"></p>
+<div class="demo">Faculty: <b>faculty</b> / <b>faculty123</b><br>Student: <b>ADM26001</b> / <b>student123</b></div></div></div>`}
+
+function doLogin(){const u=$('u').value.trim(),p=$('p').value;
+if(u===FAC.user&&p===FAC.pw)S.user={role:'faculty'};
+else{const st=STUDENTS.find(s=>s.adm.toLowerCase()===u.toLowerCase()&&s.pw===p);if(!st){$('err').textContent='Invalid credentials';return}S.user={role:'student',id:st.id}}
+S.page='home';shell()}
+function logout(){S.user=null;S.msg='';login()}
+function go(p){S.page=p;shell()}
+function F(k,v){if(k==='course'){S.f.course=v;S.f.branch=cur().branches[0];S.f.sub=''}else{S.f[k]=v;if(k==='sem')S.f.sub=''}draw()}
+
+function shell(){const fac=S.user.role==='faculty';
+const nav=fac?[['home','Dashboard'],['students','Students'],['courses','Courses & Branches'],['subjects','Subjects'],['attend','Attendance'],['marks','Mid Exam Marks'],['asg','Assignments'],['reports','Reports']]:[['home','My Dashboard'],['subj','My Subjects'],['attend','My Attendance'],['marks','My Marks'],['asg','My Assignments']];
+$('root').innerHTML=`<div class="app"><aside><div class="brand">GOVERNMENT<br><span>DEGREE COLLEGE</span></div>
+<nav>${nav.map(([k,l])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>
+<button class="out" onclick="logout()">Sign out</button></aside>
+<main><div class="stripes"></div><div class="top"><div><small>${fac?'Faculty Portal':'Student Portal'}</small><h2>${esc(fac?FAC.name:me().name)}</h2></div><span class="pill">AY 2026-27</span></div><div id="pg"></div></main></div>`;
+draw()}
+
+function draw(){try{localStorage.setItem('gdc',JSON.stringify({s:STUDENTS,c:COURSES,u:SUBJECTS,a:ATT,m:MARKS,g:ASG}))}catch(e){}const P=S.user.role==='faculty'?FP:SP;const fn=P[S.page]||P.home;$('pg').innerHTML=fn()+(S.msg?`<p class="msg">${esc(S.msg)}</p>`:'');S.msg=''}
+
+function filters(){return `<div class="bar">
+<select onchange="F('course',this.value)">${COURSES.map(c=>`<option value="${c.id}" ${c.id===S.f.course?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+<select onchange="F('branch',this.value)">${cur().branches.map(b=>`<option ${b===S.f.branch?'selected':''}>${esc(b)}</option>`).join('')}</select>
+<select onchange="F('sem',this.value)">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n==S.f.sem?'selected':''}>Semester ${n}</option>`).join('')}</select></div>`}
+function subSel(subs){return `<select onchange="F('sub',this.value)">${subs.map(x=>`<option value="${x.id}" ${x.id===S.f.sub?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`}
+function pickSub(subs){if(!subs.find(x=>x.id===S.f.sub))S.f.sub=subs[0]?.id||'';return subs}
+
+const FP={
+home(){const br=COURSES.reduce((n,c)=>n+c.branches.length,0);
+const attRows=COURSES.map(c=>[c.name,pctAll(STUDENTS.filter(s=>s.course===c.id))]);
+const perf=COURSES.map(c=>{const ids=STUDENTS.filter(s=>s.course===c.id).map(s=>s.id);const m=MARKS.filter(k=>ids.includes(k.sid));const t=m.reduce((x,k)=>x+(k.m1||0)+(k.m2||0),0);return [c.name,m.length?Math.round(t/(m.length*60)*100):0]});
+return `<div class="grid stats">${stat('Total Students',STUDENTS.length)}${stat('Total Faculty',1)}${stat('Total Courses',COURSES.length)}${stat('Total Branches',br)}${stat('Total Subjects',SUBJECTS.length)}</div>
+<div class="grid two"><div class="panel"><h3>Attendance Overview</h3>${bars(attRows)}</div><div class="panel"><h3>Academic Performance (M1 + M2)</h3>${bars(perf)}</div></div>`},
+
+students(){return `<div class="grid two"><div class="panel"><h3>Student Records</h3><table><tr><th>Name</th><th>Adm No.</th><th>Student ID</th><th>Course / Branch</th><th>Sem</th><th>Att.</th><th></th></tr>
+${STUDENTS.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.adm)}</td><td>${esc(s.sid)}</td><td>${esc(cname(s.course))}<br><small>${esc(s.branch)} · ${esc(s.year)}</small></td><td>${s.sem}</td><td>${fmtP(attPct(s.id))}</td><td><button class="link" onclick="delStu('${s.id}')">Remove</button></td></tr>`).join('')}</table></div>
+<div class="panel"><h3>Add Student</h3>${fld('nn','Full name')}${fld('na','Admission number')}${fld('ni','Student ID')}${fld('npw','Login password','password')}
+<label>Course</label><select id="nc" onchange="$('nb').innerHTML='<option value="">None (default: first branch)</option>'+COURSES.find(c=>c.id===this.value).branches.map(b=>'<option>'+b+'</option>').join('')">${COURSES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+<label>Branch (optional)</label><select id="nb"><option value="">None (default: first branch)</option>${COURSES[0].branches.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+<label>Semester</label><select id="ns">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select>
+<button class="btn full" onclick="addStu()">Add Student</button></div></div><div class="panel"><h3>Bulk Import (Excel / CSV)</h3><p class="mut">Excel mein ye 6 columns is order mein rakhein: Name, Admission No, Student ID, Course (bsc = CS, bscm = Maths, bcom, ba), Semester, Password. Phir rows copy karke neeche paste karein. Password khali ho to student123 lagega.</p><textarea id="bulk" rows="6" style="width:100%;font:13px Inter;padding:10px;border:1px solid var(--line);border-radius:8px"></textarea><button class="btn full navy" onclick="bulkImport()">Import Students</button></div>`},
+
+courses(){return `<div class="grid two"><div class="panel"><h3>Courses &amp; Branches</h3><table><tr><th>Course</th><th>Branches</th></tr>
+${COURSES.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="chips">${c.branches.map(b=>`<span>${esc(b)}</span>`).join('')}</td></tr>`).join('')}</table></div>
+<div class="panel"><h3>Add Course</h3>${fld('cn','Course name')}${fld('cb','First branch name')}<button class="btn full" onclick="addCourse()">Add Course</button>
+<h3 style="margin-top:24px">Add Branch</h3><label>Course</label><select id="bc">${COURSES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>${fld('bn','Branch name')}<button class="btn full navy" onclick="addBranch()">Add Branch</button></div></div>`},
+
+subjects(){const subs=subsOf();return filters()+`<div class="grid two"><div class="panel"><h3>Subjects · Semester ${S.f.sem}</h3><table><tr><th>Subject</th><th>Course / Branch</th></tr>
+${subs.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))} · ${esc(x.branch)}</td></tr>`).join('')||'<tr><td>No subjects yet</td></tr>'}</table></div>
+<div class="panel"><h3>Add Subject</h3>${fld('sn','Subject name')}<p class="mut">Added to ${esc(cur().name)} · ${esc(S.f.branch)} · Semester ${S.f.sem}</p><button class="btn full" onclick="addSub()">Add Subject</button></div></div>`},
+
+attend(){const list=coh(),subs=pickSub(subsOf());if(!subs.length)return filters()+'<p class="mut">No subjects for this semester. Add them under Subjects.</p>';
+return filters()+`<div class="bar">${subSel(subs)}<input type="date" value="${S.f.date}" onchange="F('date',this.value)"></div>
+<div class="panel"><table><tr><th>Student</th><th>Adm No.</th><th>Overall %</th><th>Present on ${S.f.date}</th></tr>
+${list.map(s=>{const r=ATT.find(a=>a.sid===s.id&&a.sub===S.f.sub&&a.d===S.f.date);const p=r?r.p:true;return `<tr><td>${esc(s.name)}</td><td>${esc(s.adm)}</td><td>${fmtP(attPct(s.id))}</td><td><input type="checkbox" data-att="${s.id}" ${p?'checked':''} style="width:18px;height:18px"></td></tr>`}).join('')||'<tr><td colspan=4>No students in this cohort</td></tr>'}</table>
+<div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" onclick="saveAtt()">Save Attendance</button><small>Untick to mark absent. Saving again corrects the record.</small></div></div>`},
+
+marks(){const list=coh(),subs=pickSub(subsOf());if(!subs.length)return filters()+'<p class="mut">No subjects for this semester.</p>';
+return filters()+`<div class="bar">${subSel(subs)}</div><div class="panel"><table><tr><th>Student</th><th>Adm No.</th><th>Mid 1 (/30)</th><th>Mid 2 (/30)</th><th>Internal (/20)</th></tr>
+${list.map(s=>{const k=mk(s.id,S.f.sub);return `<tr><td>${esc(s.name)}</td><td>${esc(s.adm)}</td>${['m1','m2','int'].map(f=>`<td><input type="number" min="0" max="${f==='int'?20:30}" data-sid="${s.id}" data-k="${f}" value="${k[f]??''}" style="width:90px"></td>`).join('')}</tr>`}).join('')||'<tr><td colspan=5>No students</td></tr>'}</table>
+<div style="margin-top:14px"><button class="btn" onclick="saveMarks()">Save Marks</button></div></div>`},
+
+asg(){return `<div class="grid two"><div class="panel"><h3>All Assignments</h3><table><tr><th>Title</th><th>Subject</th><th>Deadline</th></tr>
+${ASG.map(a=>`<tr><td><b>${esc(a.title)}</b></td><td>${esc(sname(a.sub))}</td><td>${esc(a.due)}</td></tr>`).join('')||'<tr><td colspan=3>No assignments</td></tr>'}</table></div>
+<div class="panel"><h3>Create Assignment</h3><label>Subject</label><select id="as">${SUBJECTS.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(cname(x.course))}, Sem ${x.sem})</option>`).join('')}</select>${fld('at','Title')}${fld('ad','Deadline','date')}<button class="btn full" onclick="addAsg()">Create Assignment</button></div></div>`},
+
+reports(){const t=S.f.rt,list=coh(),subs=pickSub(subsOf()),sub=S.f.sub;
+const types=[['sem','Semester Results'],['att','Attendance Report'],['mid','Mid Exam Report'],['int','Internal Marks Report'],['ind','Individual Student Report']];
+let body='';
+const res=s=>{const a=attPct(s.id)??0;const k=MARKS.filter(m=>m.sid===s.id);const tot=k.reduce((x,m)=>x+(m.m1||0)+(m.m2||0)+(m.int||0),0);return {a,tot,ok:(tot/(k.length*80||1))*100>=40&&a>=75}};
+if(t==='ind'){const st=STUDENTS.find(s=>s.id===S.f.stu)||list[0];if(!st)body='<p class="mut">No students</p>';else{
+body=`<div class="bar"><select onchange="F('stu',this.value)">${list.map(s=>`<option value="${s.id}" ${st.id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+<table><tr><th>Subject</th><th>Attendance</th><th>Mid 1</th><th>Mid 2</th><th>Internal</th></tr>${subs.map(x=>{const k=mk(st.id,x.id);return `<tr><td>${esc(x.name)}</td><td>${fmtP(attPct(st.id,x.id))}</td><td>${k.m1??'—'}</td><td>${k.m2??'—'}</td><td>${k.int??'—'}</td></tr>`}).join('')}</table>`}}
+else{const H={sem:['Student','Overall Att.','Mid 1 + 2 (/60)','Internal (/20)','Result'],att:['Student','Subject Att.','Classes','Present'],mid:['Student','Mid 1 (/30)','Mid 2 (/30)','Average'],int:['Student','Internal (/20)']}[t];
+body=`<table><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr>${list.map(s=>{const k=mk(s.id,sub),r=res(s);
+const rowMap={sem:[s.name,fmtP(r.a),(mk(s.id,sub).m1||0)+(mk(s.id,sub).m2||0)+' ',k.int??'—',`<span class="badge ${r.ok?'ok':'bad'}">${r.ok?'Pass':'Needs attention'}</span>`],
+att:[s.name,fmtP(attPct(s.id,sub)),ATT.filter(a=>a.sid===s.id&&a.sub===sub).length,ATT.filter(a=>a.sid===s.id&&a.sub===sub&&a.p).length],
+mid:[s.name,k.m1??'—',k.m2??'—',k.m1!=null&&k.m2!=null?((k.m1+k.m2)/2).toFixed(1):'—'],int:[s.name,k.int??'—']}[t];
+return `<tr>${rowMap.map(c=>`<td>${c}</td>`).join('')}</tr>`}).join('')||'<tr><td>No students</td></tr>'}</table>`}
+return filters()+`<div class="bar"><select onchange="F('rt',this.value)">${types.map(([k,l])=>`<option value="${k}" ${k===t?'selected':''}>${l}</option>`).join('')}</select>${t!=='ind'&&t!=='sem'?subSel(subs):''}</div><div class="panel">${body}</div>`}
+};
+S.f.rt='sem';
+
+const SP={
+home(){const s=me(),subs=subsFor(s),a=attPct(s.id);
+return `<div class="hero"><div class="stripes"></div><h3>Welcome, ${esc(s.name)}</h3><p style="margin:6px 0 0;opacity:.85">${esc(cname(s.course))} · ${esc(s.branch)} · Semester ${s.sem} · ${esc(s.year)}</p></div>
+<div class="grid stats" style="margin-top:16px">${stat('Attendance',a===null?'—':a+'%')}${stat('Subjects',subs.length)}${stat('Admission No.',esc(s.adm))}${stat('Student ID',esc(s.sid))}</div>
+<div class="panel"><h3>Subject-wise Summary</h3>${subTable(s,subs)}</div>`},
+subj(){const s=me(),subs=subsFor(s);return `<div class="panel"><h3>My Subjects · Semester ${s.sem}</h3><table><tr><th>#</th><th>Subject</th><th>Course / Branch</th></tr>${subs.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))} · ${esc(x.branch)}</td></tr>`).join('')||'<tr><td colspan=3>No subjects yet</td></tr>'}</table></div>`},
+attend(){const s=me(),subs=subsFor(s);
+const hist=ATT.filter(x=>x.sid===s.id).sort((a,b)=>b.d.localeCompare(a.d));
+return `<div class="grid two"><div class="panel"><h3>Attendance by Subject</h3><table><tr><th>Subject</th><th>Present / Total</th><th>%</th></tr>
+${subs.map(x=>{const r=ATT.filter(a=>a.sid===s.id&&a.sub===x.id);return `<tr><td>${esc(x.name)}</td><td>${r.filter(a=>a.p).length} / ${r.length}</td><td>${fmtP(attPct(s.id,x.id))}</td></tr>`}).join('')}</table></div>
+<div class="panel"><h3>Attendance History</h3><table><tr><th>Date</th><th>Subject</th><th>Status</th></tr>
+${hist.slice(0,15).map(h=>`<tr><td>${esc(h.d)}</td><td>${esc(sname(h.sub))}</td><td><span class="badge ${h.p?'ok':'bad'}">${h.p?'Present':'Absent'}</span></td></tr>`).join('')||'<tr><td>No records</td></tr>'}</table></div></div>
+<p class="mut" style="margin-top:12px">Attendance is recorded by faculty only.</p>`},
+marks(){const s=me();return `<div class="panel"><h3>Mid Exam Marks (View Only)</h3>${subTable(s,subsFor(s))}</div><p class="mut" style="margin-top:12px">Marks are entered and updated by faculty.</p>`},
+asg(){const s=me(),ids=subsFor(s).map(x=>x.id);const list=ASG.filter(a=>ids.includes(a.sub));
+return `<div class="panel"><h3>My Assignments</h3><table><tr><th>Title</th><th>Subject</th><th>Deadline</th></tr>
+${list.map(a=>`<tr><td><b>${esc(a.title)}</b></td><td>${esc(sname(a.sub))}</td><td>${esc(a.due)}</td></tr>`).join('')||'<tr><td colspan=3>No assignments yet</td></tr>'}</table></div>`}
+};
+function subTable(s,subs){return `<table><tr><th>Subject</th><th>Attendance</th><th>Mid 1 (/30)</th><th>Mid 2 (/30)</th><th>Internal (/20)</th></tr>
+${subs.map(x=>{const k=mk(s.id,x.id);return `<tr><td><b>${esc(x.name)}</b></td><td>${fmtP(attPct(s.id,x.id))}</td><td>${k.m1??'—'}</td><td>${k.m2??'—'}</td><td>${k.int??'—'}</td></tr>`}).join('')||'<tr><td colspan=5>No subjects</td></tr>'}</table>`}
+function sname(id){return SUBJECTS.find(x=>x.id===id)?.name||''}
+
+function saveAtt(){document.querySelectorAll('[data-att]').forEach(cb=>{const sid=cb.dataset.att,p=cb.checked;const r=ATT.find(a=>a.sid===sid&&a.sub===S.f.sub&&a.d===S.f.date);if(r)r.p=p;else ATT.push({sid,sub:S.f.sub,d:S.f.date,p})});S.msg=`Attendance saved for ${S.f.date}`;draw()}
+function saveMarks(){document.querySelectorAll('[data-sid]').forEach(i=>{const sid=i.dataset.sid,k=i.dataset.k;let r=MARKS.find(m=>m.sid===sid&&m.sub===S.f.sub);if(!r){r={sid,sub:S.f.sub};MARKS.push(r)}r[k]=i.value===''?null:Math.min(Math.max(+i.value,0),k==='int'?20:30)});S.msg='Marks saved';draw()}
+function addStu(){const v=id=>$(id).value.trim();const adm=v('na');
+if(!v('nn')||!adm||!v('ni')||!v('npw')){S.msg='Please fill all student fields';return draw()}
+if(STUDENTS.some(s=>s.adm.toLowerCase()===adm.toLowerCase())){S.msg='Admission number already exists';return draw()}
+STUDENTS.push({id:'st'+Date.now(),name:v('nn'),adm,sid:v('ni'),course:$('nc').value,branch:$('nb').value||COURSES.find(c=>c.id===$('nc').value).branches[0],year:'2026-27',sem:+$('ns').value,pw:v('npw')});S.msg='Student added';draw()}
+function delStu(id){STUDENTS=STUDENTS.filter(s=>s.id!==id);ATT=ATT.filter(a=>a.sid!==id);MARKS=MARKS.filter(m=>m.sid!==id);S.msg='Student removed';draw()}
+function addCourse(){const n=$('cn').value.trim(),b=$('cb').value.trim();if(!n||!b){S.msg='Enter course and branch name';return draw()}COURSES.push({id:'c'+Date.now(),name:n,branches:[b]});S.msg='Course added';draw()}
+function addBranch(){const b=$('bn').value.trim();if(!b){S.msg='Enter branch name';return draw()}COURSES.find(c=>c.id===$('bc').value).branches.push(b);S.msg='Branch added';draw()}
+function addSub(){const n=$('sn').value.trim();if(!n){S.msg='Enter subject name';return draw()}SUBJECTS.push({id:'s'+Date.now(),name:n,course:S.f.course,branch:S.f.branch,sem:+S.f.sem});S.msg='Subject added';draw()}
+function bulkImport(){const rows=$('bulk').value.trim().split('\n').filter(Boolean);let ok=0,bad=[];
+rows.forEach((line,i)=>{const [name,adm,sid,course,sem,pw]=line.split(/[,\t]/).map(x=>(x||'').trim());
+if(name.toLowerCase()==='name')return;const co=COURSES.find(x=>x.id===course);
+if(!name||!adm||!sid||!co||STUDENTS.some(s=>s.adm===adm)){bad.push(i+1);return}
+STUDENTS.push({id:'b'+Date.now()+i,name,adm,sid,course,branch:co.branches[0],year:'2024-25',sem:+sem||1,pw:pw||'student123'});ok++});
+$('bulk').value='';S.msg=`${ok} students imported`+(bad.length?`. Skipped rows: ${bad.join(', ')} (format ya duplicate admission no. check karein)`:'');draw()}
+function addAsg(){const t=$('at').value.trim();if(!t||!$('ad').value){S.msg='Enter title and deadline';return draw()}ASG.push({id:'a'+Date.now(),sub:$('as').value,title:t,due:$('ad').value});S.msg='Assignment created';draw()}
+
+try{const d=JSON.parse(localStorage.getItem('gdc')||'null');if(d){STUDENTS=d.s;COURSES=d.c;SUBJECTS=d.u;ATT=d.a;MARKS=d.m;ASG=d.g}}catch(e){}
+login();
+</script>
+</body>
+</html>
