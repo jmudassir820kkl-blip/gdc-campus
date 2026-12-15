@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Government Degree College · Smart Campus</title>
+<title>Government Degree College, Uravakonda · Smart Campus</title>
 <meta name="claude:search" content="SMART CAMPUS is a college academic and student management app with faculty and student dashboards for courses, branches, subjects, attendance, mid exam marks, assignments and reports, in an American-style navy and red design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,8 +117,8 @@ let S={user:null,page:'home',f:{course:'bsc',branch:'General',sem:1,sub:'',date:
 const cname=id=>COURSES.find(c=>c.id===id)?.name||id;
 const cur=()=>COURSES.find(c=>c.id===S.f.course);
 const me=()=>STUDENTS.find(s=>s.id===S.user.id);
-const coh=()=>STUDENTS.filter(s=>s.course===S.f.course&&s.branch===S.f.branch&&s.sem==S.f.sem);
-const subsFor=s=>SUBJECTS.filter(x=>x.course===s.course&&x.branch===s.branch&&x.sem==s.sem);
+const coh=()=>STUDENTS.filter(s=>s.course===S.f.course&&s.sem==S.f.sem);
+const subsFor=s=>SUBJECTS.filter(x=>x.course===s.course&&x.sem==s.sem);
 const subsOf=()=>subsFor(S.f);
 const attPct=(sid,sub)=>{const r=ATT.filter(a=>a.sid===sid&&(!sub||a.sub===sub));return r.length?Math.round(r.filter(a=>a.p).length/r.length*100):null};
 const fmtP=v=>v===null?'—':`<span class="badge ${v<75?'bad':'ok'}">${v}%</span>`;
@@ -128,7 +128,7 @@ const fld=(id,l,t='text')=>`<label>${l}</label><input id="${id}" type="${t}">`;
 const pctAll=list=>{const a=list.map(s=>attPct(s.id)).filter(x=>x!==null);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0};
 const bars=rows=>rows.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><b>${v}%</b></div>`).join('')||'<p class="mut">No data yet</p>';
 
-function login(){$('root').innerHTML=`<div class="login"><div class="lg"><div class="seal">GDC</div><h1>Government Degree College</h1><p class="sub">Smart Campus · Academic &amp; Student Management</p>
+function login(){$('root').innerHTML=`<div class="login"><div class="lg"><div class="seal">GDC</div><h1>Government Degree College<br><span style="display:inline-block;margin-top:8px;font:600 12px Inter;letter-spacing:5px;color:var(--red)">URAVAKONDA</span></h1><p class="sub">Smart Campus · Academic &amp; Student Management</p>
 ${fld('u','Username / Admission No.')}${fld('p','Password','password')}
 <button class="btn full" onclick="doLogin()">Sign In</button><p id="err" class="err"></p>
 <div class="demo">Faculty: <b>faculty</b> / <b>faculty123</b><br>Student: <b>ADM26001</b> / <b>student123</b></div></div></div>`}
@@ -139,11 +139,11 @@ else{const st=STUDENTS.find(s=>s.adm.toLowerCase()===u.toLowerCase()&&s.pw===p);
 S.page='home';shell()}
 function logout(){S.user=null;S.msg='';login()}
 function go(p){S.page=p;shell()}
-function F(k,v){if(k==='course'){S.f.course=v;S.f.branch=cur().branches[0];S.f.sub=''}else{S.f[k]=v;if(k==='sem')S.f.sub=''}draw()}
+function F(k,v){if(k==='course'){S.f.course=v;S.f.sub=''}else{S.f[k]=v;if(k==='sem')S.f.sub=''}draw()}
 
 function shell(){const fac=S.user.role==='faculty';
 const nav=fac?[['home','Dashboard'],['students','Students'],['courses','Courses & Branches'],['subjects','Subjects'],['attend','Attendance'],['marks','Mid Exam Marks'],['asg','Assignments'],['reports','Reports']]:[['home','My Dashboard'],['subj','My Subjects'],['attend','My Attendance'],['marks','My Marks'],['asg','My Assignments']];
-$('root').innerHTML=`<div class="app"><aside><div class="brand">GOVERNMENT<br><span>DEGREE COLLEGE</span></div>
+$('root').innerHTML=`<div class="app"><aside><div class="brand">GOVERNMENT<br><span>DEGREE COLLEGE</span><br><span style="display:block;margin-top:10px;font:600 11px Inter;letter-spacing:4px;color:#cfd8ee;opacity:.9;border-top:1px solid rgba(255,255,255,.15);padding-top:8px">URAVAKONDA</span></div>
 <nav>${nav.map(([k,l])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>
 <button class="out" onclick="logout()">Sign out</button></aside>
 <main><div class="stripes"></div><div class="top"><div><small>${fac?'Faculty Portal':'Student Portal'}</small><h2>${esc(fac?FAC.name:me().name)}</h2></div><span class="pill">AY 2026-27</span></div><div id="pg"></div></main></div>`;
@@ -153,7 +153,7 @@ function draw(){try{localStorage.setItem('gdc',JSON.stringify({s:STUDENTS,c:COUR
 
 function filters(){return `<div class="bar">
 <select onchange="F('course',this.value)">${COURSES.map(c=>`<option value="${c.id}" ${c.id===S.f.course?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
-<select onchange="F('branch',this.value)">${cur().branches.map(b=>`<option ${b===S.f.branch?'selected':''}>${esc(b)}</option>`).join('')}</select>
+
 <select onchange="F('sem',this.value)">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n==S.f.sem?'selected':''}>Semester ${n}</option>`).join('')}</select></div>`}
 function subSel(subs){return `<select onchange="F('sub',this.value)">${subs.map(x=>`<option value="${x.id}" ${x.id===S.f.sub?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`}
 function pickSub(subs){if(!subs.find(x=>x.id===S.f.sub))S.f.sub=subs[0]?.id||'';return subs}
@@ -165,22 +165,22 @@ const perf=COURSES.map(c=>{const ids=STUDENTS.filter(s=>s.course===c.id).map(s=>
 return `<div class="grid stats">${stat('Total Students',STUDENTS.length)}${stat('Total Faculty',1)}${stat('Total Courses',COURSES.length)}${stat('Total Branches',br)}${stat('Total Subjects',SUBJECTS.length)}</div>
 <div class="grid two"><div class="panel"><h3>Attendance Overview</h3>${bars(attRows)}</div><div class="panel"><h3>Academic Performance (M1 + M2)</h3>${bars(perf)}</div></div><div class="panel"><h3>Faculty Name</h3><input id="fn" value="${esc(FAC.name)}"><label>Login username</label><input id="fu" value="${esc(FAC.user)}"><label>New password (leave blank to keep current)</label><input id="fp" type="password" placeholder="At least 6 characters"><button class="btn full navy" onclick="setFac()">Save Name &amp; Password</button></div>`},
 
-students(){return `<div class="grid two"><div class="panel"><h3>Student Records</h3><table><tr><th>Name</th><th>Adm No.</th><th>Student ID</th><th>Course / Branch</th><th>Sem</th><th>Att.</th><th></th></tr>
-${STUDENTS.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.adm)}</td><td>${esc(s.sid)}</td><td>${esc(cname(s.course))}<br><small>${esc(s.branch)} · ${esc(s.year)}</small></td><td>${s.sem}</td><td>${fmtP(attPct(s.id))}</td><td><button class="link" onclick="delStu('${s.id}')">Remove</button></td></tr>`).join('')}</table></div>
+students(){return `${mpPanel()}<div class="grid two"><div class="panel"><h3>Student Records</h3><input placeholder="Search student name (type first letters)" oninput="filterStu(this.value)" style="margin-bottom:12px"><table><tr><th>Name</th><th>Adm No.</th><th>Student ID</th><th>Course / Branch</th><th>Sem</th><th>Att.</th><th></th></tr>
+${STUDENTS.map(s=>`<tr class="sr" data-n="${esc(s.name).toUpperCase()}"><td><b>${esc(s.name)}</b></td><td>${esc(s.adm)}</td><td>${esc(s.sid)}</td><td>${esc(cname(s.course))}<br><small>${esc(s.year)}</small></td><td>${s.sem}</td><td>${fmtP(attPct(s.id))}</td><td><button class="link" onclick="delStu('${s.id}')">Remove</button></td></tr>`).join('')}</table></div>
 <div class="panel"><h3>Add Student</h3>${fld('nn','Full name')}${fld('na','Admission number')}${fld('ni','Student ID')}${fld('npw','Login password','password')}
-<label>Course</label><select id="nc" onchange="$('nb').innerHTML='<option value="">None (default: first branch)</option>'+COURSES.find(c=>c.id===this.value).branches.map(b=>'<option>'+b+'</option>').join('')">${COURSES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
-<label>Branch (optional)</label><select id="nb"><option value="">None (default: first branch)</option>${COURSES[0].branches.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+<label>Course</label><select id="nc">${COURSES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+
 <label>Semester</label><select id="ns">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select>
 <button class="btn full" onclick="addStu()">Add Student</button></div></div><div class="panel"><h3>Bulk Import (Excel / CSV)</h3><p class="mut">Put these 6 columns in Excel in this order: Name, Admission No, Student ID, Course (bsc = CS, bscm = Maths, bcom, ba), Semester, Password. Then copy the rows and paste them below. If Password is blank, student123 will be used.</p><textarea id="bulk" rows="6" style="width:100%;font:13px Inter;padding:10px;border:1px solid var(--line);border-radius:8px"></textarea><button class="btn full navy" onclick="bulkImport()">Import Students</button></div>`},
 
-courses(){return `<div class="grid two"><div class="panel"><h3>Courses &amp; Branches</h3><table><tr><th>Course</th><th>Branches</th></tr>
-${COURSES.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="chips">${c.branches.map(b=>`<span>${esc(b)}</span>`).join('')}</td></tr>`).join('')}</table></div>
-<div class="panel"><h3>Add Course</h3>${fld('cn','Course name')}${fld('cb','First branch name')}<button class="btn full" onclick="addCourse()">Add Course</button>
-<h3 style="margin-top:24px">Add Branch</h3><label>Course</label><select id="bc">${COURSES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>${fld('bn','Branch name')}<button class="btn full navy" onclick="addBranch()">Add Branch</button></div></div>`},
+courses(){return `<div class="grid two"><div class="panel"><h3>Courses</h3><table><tr><th>Course</th><th></th></tr>
+${COURSES.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td><button class="link" onclick="delCourse('${c.id}')">Remove</button></td></tr>`).join('')}</table></div>
+<div class="panel"><h3>Add Course</h3>${fld('cn','Course name')}<button class="btn full" onclick="addCourse()">Add Course</button>
+</div></div>`},
 
-subjects(){const subs=subsOf();return filters()+`<div class="grid two"><div class="panel"><h3>Subjects · Semester ${S.f.sem}</h3><table><tr><th>Subject</th><th>Course / Branch</th></tr>
-${subs.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))} · ${esc(x.branch)}</td></tr>`).join('')||'<tr><td>No subjects yet</td></tr>'}</table></div>
-<div class="panel"><h3>Add Subject</h3>${fld('sn','Subject name')}<p class="mut">Added to ${esc(cur().name)} · ${esc(S.f.branch)} · Semester ${S.f.sem}</p><button class="btn full" onclick="addSub()">Add Subject</button></div></div>`},
+subjects(){const subs=subsOf();return filters()+`<div class="grid two"><div class="panel"><h3>Subjects · Semester ${S.f.sem}</h3><table><tr><th>Subject</th><th>Course / Branch</th><th></th></tr>
+${subs.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))}</td><td><button class="link" onclick="delSub('${x.id}')">Remove</button></td></tr>`).join('')||'<tr><td>No subjects yet</td></tr>'}</table></div>
+<div class="panel"><h3>Add Subject</h3>${fld('sn','Subject name')}<p class="mut">Added to ${esc(cur().name)} · Semester ${S.f.sem}</p><button class="btn full" onclick="addSub()">Add Subject</button></div></div>`},
 
 attend(){const list=coh(),subs=pickSub(subsOf());if(!subs.length)return filters()+'<p class="mut">No subjects for this semester. Add them under Subjects.</p>';
 return filters()+`<div class="bar">${subSel(subs)}<input type="date" value="${S.f.date}" onchange="F('date',this.value)"></div>
@@ -193,8 +193,8 @@ return filters()+`<div class="bar">${subSel(subs)}</div><div class="panel"><tabl
 ${list.map(s=>{const k=mk(s.id,S.f.sub);return `<tr><td>${esc(s.name)}</td><td>${esc(s.adm)}</td>${['m1','m2','int'].map(f=>`<td><input type="number" min="0" max="${f==='int'?20:30}" data-sid="${s.id}" data-k="${f}" value="${k[f]??''}" style="width:90px"></td>`).join('')}</tr>`}).join('')||'<tr><td colspan=5>No students</td></tr>'}</table>
 <div style="margin-top:14px"><button class="btn" onclick="saveMarks()">Save Marks</button></div></div>`},
 
-asg(){return `<div class="grid two"><div class="panel"><h3>All Assignments</h3><table><tr><th>Title</th><th>Subject</th><th>Deadline</th></tr>
-${ASG.map(a=>`<tr><td><b>${esc(a.title)}</b></td><td>${esc(sname(a.sub))}</td><td>${esc(a.due)}</td></tr>`).join('')||'<tr><td colspan=3>No assignments</td></tr>'}</table></div>
+asg(){return `<div class="grid two"><div class="panel"><h3>All Assignments</h3><table><tr><th>Title</th><th>Subject</th><th>Deadline</th><th></th></tr>
+${ASG.map(a=>`<tr><td><b>${esc(a.title)}</b></td><td>${esc(sname(a.sub))}</td><td>${esc(a.due)}</td><td><button class="link" onclick="delAsg('${a.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan=4>No assignments</td></tr>'}</table></div>
 <div class="panel"><h3>Create Assignment</h3><label>Subject</label><select id="as">${SUBJECTS.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(cname(x.course))}, Sem ${x.sem})</option>`).join('')}</select>${fld('at','Title')}${fld('ad','Deadline','date')}<button class="btn full" onclick="addAsg()">Create Assignment</button></div></div>`},
 
 reports(){const t=S.f.rt,list=coh(),subs=pickSub(subsOf()),sub=S.f.sub;
@@ -220,10 +220,10 @@ S.f.rt='sem';
 
 const SP={
 home(){const s=me(),subs=subsFor(s),a=attPct(s.id);
-return `<div class="hero"><div class="stripes"></div><h3>Welcome, ${esc(s.name)}</h3><p style="margin:6px 0 0;opacity:.85">${esc(cname(s.course))} · ${esc(s.branch)} · Semester ${s.sem} · ${esc(s.year)}</p></div>
+return `<div class="hero"><div class="stripes"></div><h3>Welcome, ${esc(s.name)}</h3><p style="margin:6px 0 0;opacity:.85">${esc(cname(s.course))} · Semester ${s.sem} · ${esc(s.year)}</p></div>
 <div class="grid stats" style="margin-top:16px">${stat('Attendance',a===null?'—':a+'%')}${stat('Subjects',subs.length)}${stat('Admission No.',esc(s.adm))}${stat('Student ID',esc(s.sid))}</div>
 <div class="panel"><h3>Subject-wise Summary</h3>${subTable(s,subs)}</div>`},
-subj(){const s=me(),subs=subsFor(s);return `<div class="panel"><h3>My Subjects · Semester ${s.sem}</h3><table><tr><th>#</th><th>Subject</th><th>Course / Branch</th></tr>${subs.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))} · ${esc(x.branch)}</td></tr>`).join('')||'<tr><td colspan=3>No subjects yet</td></tr>'}</table></div>`},
+subj(){const s=me(),subs=subsFor(s);return `<div class="panel"><h3>My Subjects · Semester ${s.sem}</h3><table><tr><th>#</th><th>Subject</th><th>Course / Branch</th></tr>${subs.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${esc(cname(x.course))}</td></tr>`).join('')||'<tr><td colspan=3>No subjects yet</td></tr>'}</table></div>`},
 attend(){const s=me(),subs=subsFor(s);
 const hist=ATT.filter(x=>x.sid===s.id).sort((a,b)=>b.d.localeCompare(a.d));
 return `<div class="grid two"><div class="panel"><h3>Attendance by Subject</h3><table><tr><th>Subject</th><th>Present / Total</th><th>%</th></tr>
@@ -245,11 +245,11 @@ function saveMarks(){document.querySelectorAll('[data-sid]').forEach(i=>{const s
 function addStu(){const v=id=>$(id).value.trim();const adm=v('na');
 if(!v('nn')||!adm||!v('ni')||!v('npw')){S.msg='Please fill all student fields';return draw()}
 if(STUDENTS.some(s=>s.adm.toLowerCase()===adm.toLowerCase())){S.msg='Admission number already exists';return draw()}
-STUDENTS.push({id:'st'+Date.now(),name:v('nn'),adm,sid:v('ni'),course:$('nc').value,branch:$('nb').value||COURSES.find(c=>c.id===$('nc').value).branches[0],year:'2026-27',sem:+$('ns').value,pw:v('npw')});S.msg='Student added';draw()}
+STUDENTS.push({id:'st'+Date.now(),name:v('nn'),adm,sid:v('ni'),course:$('nc').value,branch:'',year:'2026-27',sem:+$('ns').value,pw:v('npw')});S.msg='Student added';draw()}
 function delStu(id){STUDENTS=STUDENTS.filter(s=>s.id!==id);ATT=ATT.filter(a=>a.sid!==id);MARKS=MARKS.filter(m=>m.sid!==id);S.msg='Student removed';draw()}
-function addCourse(){const n=$('cn').value.trim(),b=$('cb').value.trim();if(!n||!b){S.msg='Enter course and branch name';return draw()}COURSES.push({id:'c'+Date.now(),name:n,branches:[b]});S.msg='Course added';draw()}
+function addCourse(){const n=$('cn').value.trim();if(!n){S.msg='Enter course name';return draw()}COURSES.push({id:'c'+Date.now(),name:n,branches:['']});S.msg='Course added';draw()}
 function addBranch(){const b=$('bn').value.trim();if(!b){S.msg='Enter branch name';return draw()}COURSES.find(c=>c.id===$('bc').value).branches.push(b);S.msg='Branch added';draw()}
-function addSub(){const n=$('sn').value.trim();if(!n){S.msg='Enter subject name';return draw()}SUBJECTS.push({id:'s'+Date.now(),name:n,course:S.f.course,branch:S.f.branch,sem:+S.f.sem});S.msg='Subject added';draw()}
+function addSub(){const n=$('sn').value.trim();if(!n){S.msg='Enter subject name';return draw()}SUBJECTS.push({id:'s'+Date.now(),name:n,course:S.f.course,branch:'',sem:+S.f.sem});S.msg='Subject added';draw()}
 function bulkImport(){const rows=$('bulk').value.trim().split('\n').filter(Boolean);let ok=0,bad=[];
 rows.forEach((line,i)=>{const [name,adm,sid,course,sem,pw]=line.split(/[,\t]/).map(x=>(x||'').trim());
 if(name.toLowerCase()==='name')return;const co=COURSES.find(x=>x.id===course);
@@ -257,6 +257,11 @@ if(!name||!adm||!sid||!co||STUDENTS.some(s=>s.adm===adm)){bad.push(i+1);return}
 STUDENTS.push({id:'b'+Date.now()+i,name,adm,sid,course,branch:co.branches[0],year:'2024-25',sem:+sem||1,pw:pw||'student123'});ok++});
 $('bulk').value='';S.msg=`${ok} students imported`+(bad.length?`. Skipped rows: ${bad.join(', ')} (check the format or duplicate admission no.)`:'');draw()}
 function setFac(){const v=$('fn').value.trim(),p=$('fp').value,u=$('fu').value.trim();if(!u){S.msg='Please enter a username';return draw()}if(STUDENTS.some(s=>s.adm===u)){S.msg='This username matches a student admission number. Choose another.';return draw()}FAC.user=u;if(!v){S.msg='Please enter a name';return draw()}if(p&&p.length<6){S.msg='Password must be at least 6 characters';return draw()}FAC.name=v;if(p)FAC.pw=p;S.msg=p?'Name and password saved':'Faculty name saved';shell()}
+function delSub(id){SUBJECTS=SUBJECTS.filter(x=>x.id!==id);ATT=ATT.filter(a=>a.sub!==id);MARKS=MARKS.filter(m=>m.sub!==id);ASG=ASG.filter(a=>a.sub!==id);S.msg='Subject removed';draw()}
+function delCourse(id){if(COURSES.length<=1){S.msg='At least one course must remain';return draw()}if(STUDENTS.some(s=>s.course===id)){S.msg='This course has students. Remove them first.';return draw()}const sub=SUBJECTS.filter(x=>x.course===id).map(x=>x.id);COURSES=COURSES.filter(c=>c.id!==id);SUBJECTS=SUBJECTS.filter(x=>x.course!==id);ATT=ATT.filter(a=>!sub.includes(a.sub));MARKS=MARKS.filter(m=>!sub.includes(m.sub));ASG=ASG.filter(a=>!sub.includes(a.sub));if(S.f.course===id){S.f.course=COURSES[0].id;S.f.sub=''}S.msg='Course removed';draw()}
+function delAsg(id){ASG=ASG.filter(a=>a.id!==id);S.msg='Assignment removed';draw()}
+function filterStu(v){const q=v.trim().toUpperCase();document.querySelectorAll('.sr').forEach(r=>{r.style.display=!q||r.dataset.n.includes(q)?'':'none'})}
+function mpPanel(){const mp=+(S.f.mp??50);const rows=STUDENTS.map(s=>{const k=MARKS.filter(m=>m.sid===s.id);return {s,p:k.length?Math.round(k.reduce((x,m)=>x+(m.m1||0)+(m.m2||0),0)/(k.length*60)*100):null}});const hi=rows.filter(r=>r.p!==null&&r.p>=mp),lo=rows.filter(r=>r.p!==null&&r.p<mp),none=rows.filter(r=>r.p===null).length;return `<div class="panel"><h3>Filter by Mid Exam %</h3><div class="bar"><input type="number" min="0" max="100" value="${mp}" style="width:110px" onchange="F('mp',this.value)"><small class="mut">Average of Mid 1 + Mid 2, all subjects</small></div><div class="grid stats" style="margin-bottom:14px"><div class="stat"><small>At or above ${mp}%</small><b>${hi.length}</b></div><div class="stat"><small>Below ${mp}%</small><b>${lo.length}</b></div><div class="stat"><small>No marks yet</small><b>${none}</b></div></div><table><tr><th>Student</th><th>Adm No.</th><th>Mid Exam %</th></tr>${hi.map(r=>`<tr><td>${esc(r.s.name)}</td><td>${esc(r.s.adm)}</td><td>${r.p}%</td></tr>`).join('')||'<tr><td colspan=3>No students in this group</td></tr>'}</table></div>`}
 function addAsg(){const t=$('at').value.trim();if(!t||!$('ad').value){S.msg='Enter title and deadline';return draw()}ASG.push({id:'a'+Date.now(),sub:$('as').value,title:t,due:$('ad').value});S.msg='Assignment created';draw()}
 
 try{const d=JSON.parse(localStorage.getItem('gdc')||'null');if(d){STUDENTS=d.s;COURSES=d.c;SUBJECTS=d.u;ATT=d.a;MARKS=d.m;ASG=d.g;if(d.f)FAC=d.f}}catch(e){}
