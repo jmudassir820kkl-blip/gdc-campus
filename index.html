@@ -111,7 +111,7 @@ let STUDENTS=[{id:'st1',name:'Aarav Mehta',adm:'ADM26001',sid:'SC-2026-01',cours
 let ATT=[],MARKS=[{sid:'st1',sub:'s1',m1:24,m2:27,int:17},{sid:'st2',sub:'s1',m1:20,m2:22,int:14},{sid:'st3',sub:'s4',m1:26,m2:23,int:18}];
 let ASG=[{id:'a1',sub:'s1',title:'C Pointers Lab Record',due:'2026-12-20'},{id:'a2',sub:'s4',title:'Ledger Practice Set',due:'2026-12-18'}];
 (function seed(){['2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-07','2026-12-08','2026-12-09','2026-12-10'].forEach((d,i)=>{STUDENTS.forEach((s,j)=>SUBJECTS.filter(x=>x.course===s.course&&x.branch===s.branch&&x.sem===s.sem).forEach(x=>ATT.push({sid:s.id,sub:x.id,d,p:(i+j)%5!==0})))})})();
-const FAC={user:'faculty',pw:'faculty123',name:'Dr. Priya Sharma'};
+let FAC={user:'faculty',pw:'faculty123',name:'Dr. Priya Sharma'};
 let S={user:null,page:'home',f:{course:'bsc',branch:'General',sem:1,sub:'',date:'2026-12-14',rt:'sem',stu:''},msg:''};
 
 const cname=id=>COURSES.find(c=>c.id===id)?.name||id;
@@ -149,7 +149,7 @@ $('root').innerHTML=`<div class="app"><aside><div class="brand">GOVERNMENT<br><s
 <main><div class="stripes"></div><div class="top"><div><small>${fac?'Faculty Portal':'Student Portal'}</small><h2>${esc(fac?FAC.name:me().name)}</h2></div><span class="pill">AY 2026-27</span></div><div id="pg"></div></main></div>`;
 draw()}
 
-function draw(){try{localStorage.setItem('gdc',JSON.stringify({s:STUDENTS,c:COURSES,u:SUBJECTS,a:ATT,m:MARKS,g:ASG}))}catch(e){}const P=S.user.role==='faculty'?FP:SP;const fn=P[S.page]||P.home;$('pg').innerHTML=fn()+(S.msg?`<p class="msg">${esc(S.msg)}</p>`:'');S.msg=''}
+function draw(){try{localStorage.setItem('gdc',JSON.stringify({s:STUDENTS,c:COURSES,u:SUBJECTS,a:ATT,m:MARKS,g:ASG,f:FAC}))}catch(e){}const P=S.user.role==='faculty'?FP:SP;const fn=P[S.page]||P.home;$('pg').innerHTML=fn()+(S.msg?`<p class="msg">${esc(S.msg)}</p>`:'');S.msg=''}
 
 function filters(){return `<div class="bar">
 <select onchange="F('course',this.value)">${COURSES.map(c=>`<option value="${c.id}" ${c.id===S.f.course?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
@@ -163,7 +163,7 @@ home(){const br=COURSES.reduce((n,c)=>n+c.branches.length,0);
 const attRows=COURSES.map(c=>[c.name,pctAll(STUDENTS.filter(s=>s.course===c.id))]);
 const perf=COURSES.map(c=>{const ids=STUDENTS.filter(s=>s.course===c.id).map(s=>s.id);const m=MARKS.filter(k=>ids.includes(k.sid));const t=m.reduce((x,k)=>x+(k.m1||0)+(k.m2||0),0);return [c.name,m.length?Math.round(t/(m.length*60)*100):0]});
 return `<div class="grid stats">${stat('Total Students',STUDENTS.length)}${stat('Total Faculty',1)}${stat('Total Courses',COURSES.length)}${stat('Total Branches',br)}${stat('Total Subjects',SUBJECTS.length)}</div>
-<div class="grid two"><div class="panel"><h3>Attendance Overview</h3>${bars(attRows)}</div><div class="panel"><h3>Academic Performance (M1 + M2)</h3>${bars(perf)}</div></div>`},
+<div class="grid two"><div class="panel"><h3>Attendance Overview</h3>${bars(attRows)}</div><div class="panel"><h3>Academic Performance (M1 + M2)</h3>${bars(perf)}</div></div><div class="panel"><h3>Faculty Name</h3><p class="mut">Ye naam upar ki heading aur dashboard par dikhega.</p><input id="fn" value="${esc(FAC.name)}"><label>Login username</label><input id="fu" value="${esc(FAC.user)}"><label>Naya password (khali chhodein to same rahega)</label><input id="fp" type="password" placeholder="Kam se kam 6 characters"><button class="btn full navy" onclick="setFac()">Save Name &amp; Password</button></div>`},
 
 students(){return `<div class="grid two"><div class="panel"><h3>Student Records</h3><table><tr><th>Name</th><th>Adm No.</th><th>Student ID</th><th>Course / Branch</th><th>Sem</th><th>Att.</th><th></th></tr>
 ${STUDENTS.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.adm)}</td><td>${esc(s.sid)}</td><td>${esc(cname(s.course))}<br><small>${esc(s.branch)} · ${esc(s.year)}</small></td><td>${s.sem}</td><td>${fmtP(attPct(s.id))}</td><td><button class="link" onclick="delStu('${s.id}')">Remove</button></td></tr>`).join('')}</table></div>
@@ -252,9 +252,10 @@ if(name.toLowerCase()==='name')return;const co=COURSES.find(x=>x.id===course);
 if(!name||!adm||!sid||!co||STUDENTS.some(s=>s.adm===adm)){bad.push(i+1);return}
 STUDENTS.push({id:'b'+Date.now()+i,name,adm,sid,course,branch:co.branches[0],year:'2024-25',sem:+sem||1,pw:pw||'student123'});ok++});
 $('bulk').value='';S.msg=`${ok} students imported`+(bad.length?`. Skipped rows: ${bad.join(', ')} (format ya duplicate admission no. check karein)`:'');draw()}
+function setFac(){const v=$('fn').value.trim(),p=$('fp').value,u=$('fu').value.trim();if(!u){S.msg='Username likhein';return draw()}if(STUDENTS.some(s=>s.adm===u)){S.msg='Ye username kisi student ke admission number jaisa hai, koi aur rakhein';return draw()}FAC.user=u;if(!v){S.msg='Naam likhein';return draw()}if(p&&p.length<6){S.msg='Password kam se kam 6 characters ka rakhein';return draw()}FAC.name=v;if(p)FAC.pw=p;S.msg=p?'Naam aur password save ho gaye':'Faculty name saved';shell()}
 function addAsg(){const t=$('at').value.trim();if(!t||!$('ad').value){S.msg='Enter title and deadline';return draw()}ASG.push({id:'a'+Date.now(),sub:$('as').value,title:t,due:$('ad').value});S.msg='Assignment created';draw()}
 
-try{const d=JSON.parse(localStorage.getItem('gdc')||'null');if(d){STUDENTS=d.s;COURSES=d.c;SUBJECTS=d.u;ATT=d.a;MARKS=d.m;ASG=d.g}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('gdc')||'null');if(d){STUDENTS=d.s;COURSES=d.c;SUBJECTS=d.u;ATT=d.a;MARKS=d.m;ASG=d.g;if(d.f)FAC=d.f}}catch(e){}
 login();
 </script>
 </body>
